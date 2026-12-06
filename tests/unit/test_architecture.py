@@ -1,6 +1,7 @@
 """Тесты архитектуры: слои, направление зависимостей и правило «интерфейсы — только ABC»."""
 
 import ast
+import builtins
 import dataclasses
 import importlib
 import inspect
@@ -145,3 +146,19 @@ def test_every_repository_and_calculator_implementation_extends_its_abc():
             )
         for cls in implementations:
             assert not inspect.isabstract(cls), f"{cls.__name__} остался абстрактным"
+
+
+BUILTIN_NAMES = {name for name in dir(builtins) if not name.startswith("_")}
+
+
+def test_no_builtin_names_are_shadowed():
+    """Параметры, атрибуты классов и переменные не называются как встроенные имена (id, type, input…)."""
+    offenders = []
+    for path in sorted(APP.rglob("*.py")):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.arg) and node.arg in BUILTIN_NAMES:
+                offenders.append(f"{path.relative_to(APP)}:{node.lineno} параметр {node.arg}")
+            elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                if node.id in BUILTIN_NAMES:
+                    offenders.append(f"{path.relative_to(APP)}:{node.lineno} имя {node.id}")
+    assert not offenders, "\n".join(offenders)
