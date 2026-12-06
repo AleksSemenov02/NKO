@@ -2,12 +2,8 @@ from dataclasses import asdict
 
 from app.application.common.ports import Clock, IdGenerator, UseCase
 from app.application.projects.dto import (
-    CreateEventInput,
-    CreateProjectInput,
-    GetProjectHistoryQuery,
-    IndicatorRegistered,
-    RegisterIndicatorInput,
-    UpdateProjectInput,
+    CreateEventInput, CreateProjectInput, GetProjectHistoryQuery,
+    IndicatorRegistered, RegisterIndicatorInput, UpdateProjectInput,
 )
 from app.application.unit_of_work import UnitOfWork
 from app.domain.common.exceptions import (
@@ -16,13 +12,8 @@ from app.domain.common.exceptions import (
 )
 from app.domain.projects.interfaces import DeviationCalculator
 from app.domain.projects.models import (
-    Attachment,
-    Event,
-    Indicator,
-    Participant,
-    Project,
-    ProjectCard,
-    ProjectChange,
+    Attachment, Event, Indicator, Participant, Project, ProjectCard,
+    ProjectChange
 )
 
 

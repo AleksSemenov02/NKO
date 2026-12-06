@@ -4,10 +4,7 @@ from app.application.unit_of_work import UnitOfWork
 from app.domain.common.exceptions import EntityNotFoundError
 from app.domain.common.value_objects import DateRange
 from app.domain.reports.interfaces import (
-    CompletenessCalculator,
-    CompletenessContext,
-    ReportAggregator,
-    SubmitPolicy,
+    CompletenessCalculator, CompletenessContext, ReportAggregator, SubmitPolicy
 )
 from app.domain.reports.models import Report, ReportStatus
 

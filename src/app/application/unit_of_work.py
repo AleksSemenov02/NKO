@@ -3,11 +3,8 @@ from types import TracebackType
 from typing import Self
 
 from app.application.projects.ports import (
-    EventRepository,
-    IndicatorRepository,
-    ProjectChangeRepository,
-    ProjectRepository,
-    ReferenceDataRepository,
+    EventRepository, IndicatorRepository, ProjectChangeRepository,
+    ProjectRepository, ReferenceDataRepository,
 )
 from app.application.reports.ports import ReportRepository
 
