@@ -31,6 +31,8 @@ class PercentDeviationCalculator(DeviationCalculator):
         warning = None
         if abs(raw) > self._threshold:
             direction = "выше" if raw > 0 else "ниже"
-            warning = (f"Фактическое значение {direction} целевого более чем "
-                       f"на {self._threshold:g}%")
+            warning = (
+                f"Фактическое значение {direction} целевого более чем "
+                f"на {self._threshold:g}%"
+            )
         return DeviationResult(round_half_up(raw, 2), warning)

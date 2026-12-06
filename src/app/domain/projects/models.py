@@ -102,10 +102,10 @@ class Project:
         for f in fields(card):
             old, new = getattr(self, f.name), getattr(card, f.name)
             if old != new:
-                changes.append(
-                    ProjectChange(self.project_id, f.name, _as_text(old), _as_text(new),
-                                  changed_at)
-                )
+                changes.append(ProjectChange(
+                    self.project_id, f.name, _as_text(old), _as_text(new),
+                    changed_at
+                ))
                 setattr(self, f.name, new)
         if changes:
             self.updated_at = changed_at
@@ -208,8 +208,10 @@ class Indicator:
             for label, number in (
                     ("value", value), ("target_value", target_value)
             ):
-                if (number is not None and not QUALITATIVE_MIN <= number <=
-                                               QUALITATIVE_MAX):
+                if (
+                    number is not None and
+                    not QUALITATIVE_MIN <= number <= QUALITATIVE_MAX
+                ):
                     raise DomainValidationError(
                         f"{label} качественного показателя должен быть в "
                         f"диапазоне 1–5"
