@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from decimal import Decimal
 
-from app.domain.projects.types import DeviationResult
+from app.domain.projects.results import DeviationResult
 
 
 class DeviationCalculator(ABC):

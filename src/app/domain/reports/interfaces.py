@@ -3,13 +3,13 @@ from collections.abc import Sequence
 from datetime import date
 
 from app.domain.projects.models import Event, Indicator
-from app.domain.reports.models import Report, ReportSummary
-from app.domain.reports.types import (
+from app.domain.reports.calculation_types import (
     CheckTally,
     CompletenessContext,
     CompletenessResult,
     PeriodData,
 )
+from app.domain.reports.models import Report, ReportSummary
 
 
 class CompletenessRule(ABC):

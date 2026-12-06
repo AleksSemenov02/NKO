@@ -3,14 +3,14 @@ from decimal import Decimal
 from typing import Any
 
 from app.domain.common.rounding import round_half_up
-from app.domain.reports.interfaces import (
-    CompletenessCalculator,
-    CompletenessRule
-)
-from app.domain.reports.types import (
+from app.domain.reports.calculation_types import (
     CheckTally,
     CompletenessContext,
     CompletenessResult,
+)
+from app.domain.reports.interfaces import (
+    CompletenessCalculator,
+    CompletenessRule
 )
 
 

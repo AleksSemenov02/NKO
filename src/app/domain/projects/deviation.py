@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from app.domain.common.rounding import round_half_up
 from app.domain.projects.interfaces import DeviationCalculator
-from app.domain.projects.types import DeviationResult
+from app.domain.projects.results import DeviationResult
 
 _HUNDRED = Decimal(100)
 

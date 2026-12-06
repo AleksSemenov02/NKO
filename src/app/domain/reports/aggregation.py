@@ -3,9 +3,9 @@ from datetime import date
 
 from app.domain.projects.interfaces import DeviationCalculator
 from app.domain.projects.models import Event, Indicator
+from app.domain.reports.calculation_types import PeriodData
 from app.domain.reports.interfaces import ReportAggregator
 from app.domain.reports.models import ReportSummary
-from app.domain.reports.types import PeriodData
 
 
 class PeriodReportAggregator(ReportAggregator):
