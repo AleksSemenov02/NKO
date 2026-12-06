@@ -47,7 +47,7 @@ class EventCompletenessRule(CompletenessRule):
             total += _tally(
                 (
                     _filled(e.title),
-                    _filled(e.date),
+                    _filled(e.event_date),
                     _filled(e.description),
                     len(e.participants) >= 1,
                     len(e.attachments) >= 1,

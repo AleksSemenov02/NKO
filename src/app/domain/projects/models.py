@@ -59,7 +59,7 @@ class ProjectChange:
     """Запись журнала истории: одно изменение одного атрибута проекта."""
 
     project_id: str
-    field: str
+    field_name: str
     old_value: str | None
     new_value: str | None
     changed_at: dt.datetime
@@ -136,7 +136,7 @@ class Event:
     event_id: str
     project_id: str
     title: str
-    date: dt.date
+    event_date: dt.date
     location: str | None
     description: str | None
     participants: list[Participant] = field(default_factory=list)
@@ -149,20 +149,20 @@ class Event:
         event_id: str,
         project_id: str,
         title: str,
-        date: dt.date | None,
+        event_date: dt.date | None,
         location: str | None,
         description: str | None,
         participants: Sequence[Participant],
         attachments: Sequence[Attachment],
     ) -> "Event":
         _require_text(title, "title")
-        if date is None:
+        if event_date is None:
             raise DomainValidationError("date не может быть пустым")
         return cls(
             event_id=event_id,
             project_id=project_id,
             title=title,
-            date=date,
+            event_date=event_date,
             location=location,
             description=description,
             participants=list(participants),

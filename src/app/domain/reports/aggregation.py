@@ -25,7 +25,7 @@ class PeriodReportAggregator(ReportAggregator):
         indicators: Sequence[Indicator],
     ) -> PeriodData:
         period_events = tuple(
-            e for e in events if period_start <= e.date <= period_end
+            e for e in events if period_start <= e.event_date <= period_end
         )
         event_ids = {e.event_id for e in period_events}
         period_indicators = tuple(
