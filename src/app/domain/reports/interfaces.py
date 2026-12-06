@@ -1,15 +1,44 @@
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import date
 
-from app.domain.projects.models import Event, Indicator
-from app.domain.reports.calculation_types import (
-    CheckTally,
-    CompletenessContext,
-    CompletenessResult,
-    PeriodData,
-)
+from app.domain.projects.models import Event, Indicator, Project
 from app.domain.reports.models import Report, ReportSummary
+
+
+@dataclass(frozen=True, slots=True)
+class CheckTally:
+    """Счётчик проверок: сколько пройдено из скольких."""
+
+    passed: int
+    total: int
+
+    def __add__(self, other: "CheckTally") -> "CheckTally":
+        return CheckTally(self.passed + other.passed, self.total + other.total)
+
+
+@dataclass(frozen=True, slots=True)
+class CompletenessContext:
+    """Входные данные для расчёта полноты. events/indicators — уже отфильтрованы по периоду."""
+
+    project: Project
+    events: tuple[Event, ...]
+    indicators: tuple[Indicator, ...]
+    project_event_ids: frozenset[str]  # все мероприятия проекта (не только периода)
+
+
+@dataclass(frozen=True, slots=True)
+class CompletenessResult:
+    passed_checks: int
+    total_checks: int
+    completeness_pct: int
+
+
+@dataclass(frozen=True, slots=True)
+class PeriodData:
+    events: tuple[Event, ...]
+    indicators: tuple[Indicator, ...]
 
 
 class CompletenessRule(ABC):

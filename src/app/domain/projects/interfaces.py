@@ -1,7 +1,12 @@
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 from decimal import Decimal
 
-from app.domain.projects.results import DeviationResult
+
+@dataclass(frozen=True, slots=True)
+class DeviationResult:
+    deviation_pct: Decimal | None
+    warning: str | None
 
 
 class DeviationCalculator(ABC):
